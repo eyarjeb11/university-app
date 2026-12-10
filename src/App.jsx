@@ -1,25 +1,24 @@
 import { useState } from "react";
 import "./App.css";
 import StudentCard from "./components/StudentCard.jsx";
+import StudentForm from "./components/StudentForm.jsx"; // Jdid
 
-// 1. Les imports mte3 el tsawer mte3ek (kifma fil fichier)
 import student1Img from "./assets/image.png";
 import student2Img from "./assets/student2.png";
 import student3Img from "./assets/student3.png";
 
 function App() {
-  // 2. El liste des étudiants
   const [etudiants, setEtudiants] = useState([
     {
-      prenom: "eya",
-      nom: "rjeb",
-      email: "eyarjeb1@gmail.com",
+      prenom: "Slim",
+      nom: "Boubaker",
+      email: "slimboubaker@gmail.com",
       telephone: "+216 99 999 999",
       filiere: "Génie Logiciel et Systèmes d'Information",
       anneeEtude: "2ème année",
       groupe: "GLSI 2",
       ville: "Mahdia",
-      image: student1Img, 
+      image: student1Img,
     },
     {
       prenom: "Sarra",
@@ -30,7 +29,7 @@ function App() {
       anneeEtude: "2ème année",
       groupe: "GLSI 2",
       ville: "Tunis",
-      image: student2Img, 
+      image: student2Img,
     },
     {
       prenom: "Mariem",
@@ -41,49 +40,37 @@ function App() {
       anneeEtude: "2ème année",
       groupe: "GLSI 2",
       ville: "Sousse",
-      image: student3Img, 
+      image: student3Img,
     },
   ]);
 
-  // 3. El filtre
   const [filiereFiltre, setFiliereFiltre] = useState("Toutes");
 
-  // 4. Ajouter
-  function ajouterEtudiant() {
-    const nouvelEtudiant = {
-      nom: "Ben Salem",
-      prenom: "Yassine",
-      email: `yassine.${Date.now()}@gmail.com`,
-      telephone: "+216 44 444 444",
-      filiere: "Génie Logiciel et Systèmes d'Information",
-      anneeEtude: "2ème année",
-      groupe: "GLSI 1",
-      ville: "Sfax",
-      image: student1Img, // <-- Sal7na houni
+  // === Fonction tekhdhem b formulaire ===
+  function ajouterEtudiant(nouvelEtudiant) {
+    // Nzidou des données zeydin (image par défaut)
+    const etudiantAvecImage = {
+      ...nouvelEtudiant,
+      image: student1Img, // Tnajjem tbeddelha b image par défaut
     };
-    setEtudiants([...etudiants, nouvelEtudiant]);
+    setEtudiants([...etudiants, etudiantAvecImage]);
   }
 
-  // 5. Supprimer
   function supprimerEtudiant(email) {
     const nouvelleListe = etudiants.filter((e) => e.email !== email);
     setEtudiants(nouvelleListe);
   }
 
-  // 6. Modifier (elli zedneha bch nkamlou el TP3)
   function modifierEtudiant(email) {
     const etudiantAModifier = etudiants.find((e) => e.email === email);
     if (!etudiantAModifier) return;
 
     const nouveauPrenom = prompt("Nouveau prénom :", etudiantAModifier.prenom);
     if (nouveauPrenom === null) return;
-
     const nouveauNom = prompt("Nouveau nom :", etudiantAModifier.nom);
     if (nouveauNom === null) return;
-
     const nouveauTelephone = prompt("Nouveau téléphone :", etudiantAModifier.telephone);
     if (nouveauTelephone === null) return;
-
     const nouvelleVille = prompt("Nouvelle ville :", etudiantAModifier.ville);
     if (nouvelleVille === null) return;
 
@@ -101,7 +88,6 @@ function App() {
     setEtudiants(nouvelleListe);
   }
 
-  // 7. Affichage m3a filtre
   const etudiantsAAfficher =
     filiereFiltre === "Toutes"
       ? etudiants
@@ -109,20 +95,13 @@ function App() {
 
   return (
     <div className="container">
-      <div className="actions">
-        <button onClick={ajouterEtudiant} className="btn-add">
-          Ajouter un étudiant
-        </button>
+      {/* StudentForm m3a onAdd */}
+      <StudentForm onAdd={ajouterEtudiant} />
 
-        <select
-          value={filiereFiltre}
-          onChange={(e) => setFiliereFiltre(e.target.value)}
-          className="select-filiere"
-        >
+      <div className="actions">
+        <select value={filiereFiltre} onChange={(e) => setFiliereFiltre(e.target.value)} className="select-filiere">
           <option value="Toutes">Toutes les filières</option>
-          <option value="Génie Logiciel et Systèmes d'Information">
-            Génie Logiciel et Systèmes d'Information
-          </option>
+          <option value="Génie Logiciel et Systèmes d'Information">Génie Logiciel et Systèmes d'Information</option>
           <option value="Génie Informatique">Génie Informatique</option>
         </select>
       </div>
@@ -141,7 +120,7 @@ function App() {
             ville={etudiant.ville}
             image={etudiant.image}
             onDelete={supprimerEtudiant}
-            onModifier={modifierEtudiant} // <-- Zidna hadha bch el bouton Modifier yekhdem
+            onModifier={modifierEtudiant}
           />
         ))}
       </div>
